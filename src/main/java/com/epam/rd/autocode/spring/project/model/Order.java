@@ -8,6 +8,7 @@ import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
@@ -20,15 +21,15 @@ public class Order {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
 
     private Client client;
 
     private Employee employee;
 
-    private LocalDate orderDate;
+    private LocalDateTime orderDate;
 
     private BigDecimal price;
 
-    private List<Book> bookList;
+    private List<BookItem> bookItems;
 }
