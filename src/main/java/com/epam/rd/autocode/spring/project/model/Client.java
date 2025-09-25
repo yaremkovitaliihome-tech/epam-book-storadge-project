@@ -1,5 +1,13 @@
 package com.epam.rd.autocode.spring.project.model;
 
-public class Client {
-    // TODO Place your code here
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+
+import java.math.BigDecimal;
+
+@Entity
+@Table(name = "client")
+public class Client extends User {
+
+    private BigDecimal balance;
 }

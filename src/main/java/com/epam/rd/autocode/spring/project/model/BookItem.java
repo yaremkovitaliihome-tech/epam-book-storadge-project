@@ -1,5 +1,28 @@
 package com.epam.rd.autocode.spring.project.model;
 
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Entity
+@Table(name = "book_item")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class BookItem {
-    // TODO Place your code here
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private long id;
+
+    @ManyToOne
+    private Order order;
+
+    @ManyToOne
+    private Book book;
+
+    private Integer quantity;
 }
