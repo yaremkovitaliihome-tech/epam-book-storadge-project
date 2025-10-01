@@ -12,7 +12,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @Entity
-@Table(name = "book")
+@Table(name = "books")
 @Setter
 @Getter
 @NoArgsConstructor
@@ -28,14 +28,17 @@ public class Book {
     private String genre;
 
     @Enumerated(EnumType.STRING)
+    @Column(name = "age_group")
     private AgeGroup ageGroup;
 
     private BigDecimal price;
 
+    @Column(name = "publication_year")
     private LocalDate publicationDate;
 
     private String author;
 
+    @Column(name = "number_of_pages")
     private Integer pages;
 
     private String characteristics;

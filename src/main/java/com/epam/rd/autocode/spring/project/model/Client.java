@@ -9,7 +9,7 @@ import lombok.Setter;
 import java.math.BigDecimal;
 
 @Entity
-@Table(name = "client")
+@Table(name = "clients")
 @NoArgsConstructor
 @Getter
 @Setter

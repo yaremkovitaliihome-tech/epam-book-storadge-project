@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
-@Table(name = "order")
+@Table(name = "orders")
 @Setter
 @Getter
 @NoArgsConstructor
@@ -23,13 +23,18 @@ public class Order {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @ManyToOne
+    @JoinColumn(name = "client_id")
     private Client client;
 
+    @ManyToOne
+    @JoinColumn(name = "employee_id")
     private Employee employee;
 
     private LocalDateTime orderDate;
 
     private BigDecimal price;
 
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
     private List<BookItem> bookItems;
 }
