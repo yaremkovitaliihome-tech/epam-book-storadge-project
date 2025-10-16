@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head">
+    <meta charset="UTF-8">
+    <title th:text="#{header.title}">Book Store</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+<header th:fragment="header">
+    <nav id="navbar">
+        <div class="nav-left">
+            <a th:href="@{/}" th:text="#{header.home}">Home</a>
+            <a th:href="@{/employee-board}" id="employee-board-link" style="display:none;" th:text="#{header.employeeBoard}">Orders Board</a>
+            <a th:href="@{/work-board}" id="work-board-link" style="display:none;" th:text="#{header.workBoard}">Work Board</a>
+            <a th:href="@{/admin-board}" id="admin-board-link" style="display:none;" th:text="#{header.adminBoard}">Admin Board</a>
+        </div>
+
+        <div class="nav-right">
+            <a th:href="@{/my-cart}" id="cart-link" style="display:none;" th:text="#{header.cart}">Cart</a>
+            <a th:href="@{/my-orders}" id="orders-link" style="display:none;" th:text="#{header.orders}">My Orders</a>
+            <a th:href="@{/login}" id="login-link" th:text="#{header.login}">Login</a>
+            <a th:href="@{/register}" id="register-link" th:text="#{header.register}">Register</a>
+            <a href="#" id="logout-link" style="display:none;" th:text="#{header.logout}">Logout</a>
+            <span id="lang-switch">
+        <a href="#" data-lang="uk">UA</a> |
+        <a href="#" data-lang="en">EN</a>
+      </span>
+        </div>
+    </nav>
+</header>
+</body>
+</html>

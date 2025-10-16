@@ -1,0 +1,749 @@
+/* ===== Загальні стилі ===== */
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #fafafa;
+  color: #333;
+}
+
+/* ===== Хедер ===== */
+header {
+  background: #ffffff;
+  border-bottom: 1px solid #ddd;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+#navbar {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  flex-wrap: wrap;
+}
+
+.nav-left,
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+#navbar a {
+  color: #333;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+#navbar a:hover {
+  color: #0078ff;
+}
+
+#lang-switch a {
+  font-weight: 600;
+}
+
+/* ===== Контент ===== */
+.content {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 20px;
+  display: flex;
+  gap: 40px;
+}
+
+/* ===== Фільтри ===== */
+.filters {
+  width: 250px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  height: fit-content;
+  position: sticky;
+  top: 90px;
+}
+
+.filters h3, .filters h4 {
+  margin-top: 0;
+}
+
+.filters input[type="text"],
+.filters input[type="number"] {
+  width: 100%;
+  padding: 5px;
+  margin: 4px 0;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.filters button {
+  width: 100%;
+  background: #0078ff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 0;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.filters button:hover {
+  background: #005fcc;
+}
+
+/* ===== Список книжок (3 стовпці) ===== */
+#book-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* до 3 колонок */
+  gap: 25px;
+  max-width: 1100px;
+  margin: 0 auto;
+  justify-items: center;
+}
+
+#book-list .book {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  width: 100%;
+  max-width: 340px;
+}
+
+#book-list h3 {
+  margin: 0 0 5px 0;
+  color: #0078ff;
+}
+
+#book-list button {
+  background: #0078ff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+#book-list button:hover {
+  background: #005fcc;
+}
+
+
+
+/* ===== Пагінація ===== */
+#pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#pagination button {
+  border: 1px solid #0078ff;
+  background: white;
+  color: #0078ff;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#pagination button:disabled {
+  background: #0078ff;
+  color: white;
+  cursor: default;
+}
+
+/* ===== Футер ===== */
+footer {
+  background: #ffffff;
+  border-top: 1px solid #ddd;
+  text-align: center;
+  padding: 15px;
+  color: #666;
+  font-size: 14px;
+  margin-top: auto;
+}
+
+/* ===== Логін / Реєстрація (компактна картка) ===== */
+.auth-page main {
+  max-width: 480px;
+  margin: 60px auto;
+  background: #fff;
+  padding: 20px 25px;         /* було 18px 36px — тепер менше зверху/знизу */
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.auth-page h2 {
+  margin: 0 0 10px 0;
+  color: #0078ff;
+  font-size: 21px;
+  text-align: center;
+}
+
+.auth-page form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.auth-page .field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.auth-page label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.auth-page input {
+  height: 34px;
+  padding: 5px 8px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.auth-page button[type="submit"] {
+  margin-top: 8px;
+  background: #0078ff;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.auth-page button[type="submit"]:hover {
+  background: #005fcc;
+}
+
+.auth-page #message {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* ===== Футер (фіксуємо поведінку) ===== */
+html, body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+footer {
+  flex-shrink: 0;
+  background: #ffffff;
+  border-top: 1px solid #ddd;
+  text-align: center;
+  padding: 10px;
+  color: #666;
+  font-size: 14px;
+}
+/* ===== Фікс для login / register ===== */
+.auth-page {
+  display: block; /* відключає flex для body на auth-сторінках */
+  min-height: auto;
+}
+
+.auth-page main {
+  margin: 80px auto;
+  max-width: 480px;
+  background: #fff;
+  padding: 20px 25px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.auth-page footer {
+  margin-top: 420px; /* щоб не прилипав до форми */
+}
+/* ===== Admin Board — User Management ===== */
+main.admin-board {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.admin-board h2 {
+  color: #0078ff;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+#users-container {
+  overflow-x: auto;
+}
+
+#users-container table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+#users-container th,
+#users-container td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e0e0e0;
+  text-align: left;
+}
+
+#users-container th {
+  background: #f8f8f8;
+  color: #333;
+  font-weight: 600;
+}
+
+#users-container tr:hover {
+  background: #f4f9ff;
+}
+
+#users-container td.user-status {
+  font-weight: 500;
+}
+
+#users-container td.user-status::before {
+  content: "● ";
+  font-size: 12px;
+  vertical-align: middle;
+  color: inherit;
+}
+
+#users-container td.user-status:contains("Active") {
+  color: green;
+}
+
+#users-container td.user-status:contains("Blocked") {
+  color: red;
+}
+
+.block-btn,
+.unblock-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #fff;
+  transition: background 0.2s;
+}
+
+.block-btn {
+  background: #dc3545;
+}
+
+.block-btn:hover {
+  background: #b92a36;
+}
+
+.unblock-btn {
+  background: #28a745;
+}
+
+.unblock-btn:hover {
+  background: #218838;
+}
+
+#message {
+  margin-top: 10px;
+  font-weight: 500;
+  text-align: center;
+}
+
+#message.error {
+  color: #d93025;
+}
+
+#message.success {
+  color: #28a745;
+}
+/* ===== Cart Page ===== */
+main.cart-page {
+  max-width: 900px;
+  margin: 40px auto;
+  background: #fff;
+  padding: 25px 30px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.cart-page h2 {
+  color: #0078ff;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+#cart-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cart-item {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  background: #fafafa;
+  transition: background 0.2s;
+}
+
+.cart-item:hover {
+  background: #f4f9ff;
+}
+
+.cart-item h3 {
+  margin: 0 0 5px 0;
+  color: #333;
+}
+
+.cart-item p {
+  margin: 3px 0;
+  font-size: 14px;
+}
+
+.cart-item label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.cart-item input[type="number"] {
+  margin-left: 5px;
+  width: 60px;
+  padding: 4px 6px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.cart-item button {
+  align-self: flex-start;
+  margin-top: 8px;
+  padding: 6px 12px;
+  background: #dc3545;
+  border: none;
+  border-radius: 5px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.cart-item button:hover {
+  background: #b92a36;
+}
+
+#cart-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 25px;
+  gap: 10px;
+}
+
+#cart-summary button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#place-order-btn {
+  background: #28a745;
+}
+
+#place-order-btn:hover {
+  background: #218838;
+}
+
+#clear-cart-btn {
+  background: #dc3545;
+}
+
+#clear-cart-btn:hover {
+  background: #b92a36;
+}
+
+#cart-summary-msg {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ===== Orders Page ===== */
+main.orders-page {
+  max-width: 900px;
+  margin: 40px auto;
+  background: #fff;
+  padding: 25px 30px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.orders-page h2 {
+  color: #0078ff;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.order-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 16px;
+  background: #fafafa;
+  transition: background 0.2s;
+}
+
+.order-card:hover {
+  background: #f4f9ff;
+}
+
+.order-card p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+.order-card ul {
+  margin: 6px 0 0 20px;
+  padding: 0;
+  font-size: 14px;
+}
+
+.order-card summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: #0078ff;
+  margin-top: 6px;
+}
+
+.status {
+  font-weight: 600;
+}
+
+.status.created { color: #007bff; }
+.status.in_progress { color: orange; }
+.status.completed { color: green; }
+.status.cancelled { color: red; }
+
+/* ===== Employee Orders Board ===== */
+main.employee-board {
+  max-width: 1000px;
+  margin: 40px auto;
+  background: #fff;
+  padding: 25px 30px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.employee-board h2 {
+  color: #0078ff;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.employee-order-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 15px 20px;
+  margin-bottom: 16px;
+  background: #fafafa;
+  transition: background 0.2s;
+}
+
+.employee-order-card:hover {
+  background: #f4f9ff;
+}
+
+.employee-order-card p {
+  margin: 3px 0;
+  font-size: 14px;
+}
+
+.employee-order-card summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: #0078ff;
+  margin-top: 8px;
+}
+
+.employee-order-card ul {
+  margin: 6px 0 0 20px;
+  padding: 0;
+  font-size: 14px;
+}
+
+.employee-order-card .accept-btn {
+  margin-top: 10px;
+  background: #28a745;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-size: 15px;
+}
+
+.employee-order-card .accept-btn:hover {
+  background: #218838;
+}
+
+/* ===== Work Board ===== */
+main.work-board {
+  max-width: 1100px;               /* стало ширше */
+  margin: 40px auto;
+  background: #fff;
+  padding: 25px 30px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.work-board h2 {
+  color: #0078ff;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.work-order-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 20px 25px;
+  margin-bottom: 18px;
+  background: #fafafa;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.work-order-card:hover {
+  background: #f4f9ff;
+  transform: translateY(-2px);
+}
+
+.work-order-card p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+.work-order-card summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: #0078ff;
+  margin-top: 6px;
+}
+
+.work-order-card ul {
+  margin: 6px 0 0 20px;
+  padding: 0;
+  font-size: 14px;
+}
+
+.work-order-card input.quantity-input {
+  width: 60px;
+  margin: 0 6px;
+  padding: 4px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.work-order-card .delete-item-btn {
+  background: #dc3545;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 0.2s;
+}
+
+.work-order-card .delete-item-btn:hover {
+  background: #b92a36;
+}
+
+.work-order-card .complete-btn {
+  background: #28a745;
+}
+
+.work-order-card .cancel-btn {
+  background: #dc3545;
+}
+
+.work-order-card .complete-btn,
+.work-order-card .cancel-btn {
+  margin-top: 12px;
+  margin-right: 8px;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-size: 15px;
+}
+
+.work-order-card .complete-btn:hover {
+  background: #218838;
+}
+
+.work-order-card .cancel-btn:hover {
+  background: #b92a36;
+}
+.work-order-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 20px 25px;
+  margin-bottom: 22px;            /* трохи більший відступ */
+  background: #fafafa;
+  position: relative;
+}
+
+.work-order-card::after {
+  content: "";
+  position: absolute;
+  bottom: -11px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: #ddd;               /* сіра роздільна лінія */
+}
+

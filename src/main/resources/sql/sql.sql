@@ -1,35 +1,22 @@
-INSERT INTO EMPLOYEES (BIRTH_DATE, EMAIL, NAME, PASSWORD, PHONE)
-VALUES ('1990-05-15', 'john.doe@email.com', 'John Doe', 'pass123', '555-123-4567'),
-       ('1985-09-20', 'jane.smith@email.com', 'Jane Smith', 'abc456', '555-987-6543'),
-       ('1978-03-08', 'bob.jones@email.com', 'Bob Jones', 'qwerty789', '555-321-6789'),
-       ('1982-11-25', 'alice.white@email.com', 'Alice White', 'secret567', '555-876-5432'),
-       ('1995-07-12', 'mike.wilson@email.com', 'Mike Wilson', 'mypassword', '555-234-5678'),
-       ('1989-01-30', 'sara.brown@email.com', 'Sara Brown', 'letmein123', '555-876-5433'),
-       ('1975-06-18', 'tom.jenkins@email.com', 'Tom Jenkins', 'pass4321', '555-345-6789'),
-       ('1987-12-04', 'lisa.taylor@email.com', 'Lisa Taylor', 'securepwd', '555-789-0123'),
-       ('1992-08-22', 'david.wright@email.com', 'David Wright', 'access123', '555-456-7890'),
-       ('1980-04-10', 'emily.harris@email.com', 'Emily Harris', '1234abcd', '555-098-7654');
-
-INSERT INTO CLIENTS (BALANCE, EMAIL, NAME, PASSWORD)
-VALUES (1000.00, 'client1@example.com', 'Medelyn Wright', 'password123'),
-       (1500.50, 'client2@example.com', 'Landon Phillips', 'securepass'),
-       (800.75, 'client3@example.com', 'Harmony Mason', 'abc123'),
-       (1200.25, 'client4@example.com', 'Archer Harper', 'pass456'),
-       (900.80, 'client5@example.com', 'Kira Jacobs', 'letmein789'),
-       (1100.60, 'client6@example.com', 'Maximus Kelly', 'adminpass'),
-       (1300.45, 'client7@example.com', 'Sierra Mitchell', 'mypassword'),
-       (950.30, 'client8@example.com', 'Quinton Saunders', 'test123'),
-       (1050.90, 'client9@example.com', 'Amina Clarke', 'qwerty123'),
-       (880.20, 'client10@example.com', 'Bryson Chavez', 'pass789');
-
-INSERT INTO BOOKS (name, genre, age_group, price, publication_year, author, number_of_pages, characteristics,description, language)
-VALUES ('The Hidden Treasure', 'Adventure', 'ADULT', 24.99, '2018-05-15', 'Emily White', 400, 'Mysterious journey','An enthralling adventure of discovery', 'ENGLISH'),
-       ('Echoes of Eternity', 'Fantasy', 'TEEN', 16.50, '2011-01-15', 'Daniel Black', 350, 'Magical realms', 'A spellbinding tale of magic and destiny', 'ENGLISH'),
-       ('Whispers in the Shadows', 'Mystery', 'ADULT', 29.95, '2018-08-11', 'Sophia Green', 450, 'Intriguing suspense','A gripping mystery that keeps you guessing', 'ENGLISH'),
-       ('The Starlight Sonata', 'Romance', 'ADULT', 21.75, '2011-05-15', 'Michael Rose', 320, 'Heartwarming love story','A beautiful journey of love and passion', 'ENGLISH'),
-       ('Beyond the Horizon', 'Science Fiction', 'CHILD', 18.99, '2004-05-15', 'Alex Carter', 280,'Interstellar adventure', 'An epic sci-fi adventure beyond the stars', 'ENGLISH'),
-       ('Dancing with Shadows', 'Thriller', 'ADULT', 26.50, '2015-05-15', 'Olivia Smith', 380, 'Suspenseful twists','A thrilling tale of danger and intrigue', 'ENGLISH'),
-       ('Voices in the Wind', 'Historical Fiction', 'ADULT', 32.00, '2017-05-15', 'William Turner', 500,'Rich historical setting', 'A compelling journey through time', 'ENGLISH'),
-       ('Serenade of Souls', 'Fantasy', 'TEEN', 15.99, '2013-05-15', 'Isabella Reed', 330, 'Enchanting realms','A magical fantasy filled with wonder', 'ENGLISH'),
-       ('Silent Whispers', 'Mystery', 'ADULT', 27.50, '2021-05-15', 'Benjamin Hall', 420, 'Intricate detective work','A mystery that keeps you on the edge', 'ENGLISH'),
-       ('Whirlwind Romance', 'Romance', 'OTHER', 23.25, '2022-05-15', 'Emma Turner', 360, 'Passionate love affair','A romance that sweeps you off your feet', 'ENGLISH');
+INSERT INTO books (id, name, genre, age_group, price, publication_year, author, number_of_pages, characteristics, description, language)
+VALUES
+  (RANDOM_UUID(), 'Harry Potter and the Philosopher''s Stone', 'Fantasy', 'TEEN', 15.99, '1997-06-26', 'J.K. Rowling', 223, 'Magic, friendship, courage', 'The first book in the Harry Potter series.', 'ENGLISH'),
+  (RANDOM_UUID(), 'Les Misérables', 'Historical', 'ADULT', 19.50, '1862-01-01', 'Victor Hugo', 1232, 'Classic, revolution, redemption', 'A historical novel set in post-revolutionary France.', 'FRENCH'),
+  (RANDOM_UUID(), 'Місто', 'Drama', 'ADULT', 12.75, '1928-01-01', 'Валер''ян Підмогильний', 300, 'Психологічна проза', 'Українська класика міжвоєнного періоду.', 'UKRAINIAN'),
+  (RANDOM_UUID(), 'The Hobbit', 'Fantasy', 'CHILD', 14.20, '1937-09-21', 'J.R.R. Tolkien', 310, 'Adventure, dragons, journey', 'A prelude to the Lord of the Rings saga.', 'ENGLISH'),
+  (RANDOM_UUID(), 'Pride and Prejudice', 'Romance', 'ADULT', 11.99, '1813-01-28', 'Jane Austen', 279, 'Society, manners, love', 'A timeless story about love and social expectations.', 'ENGLISH'),
+  (RANDOM_UUID(), 'The Little Prince', 'Fable', 'CHILD', 8.50, '1943-04-06', 'Antoine de Saint-Exupéry', 96, 'Philosophy, childhood, imagination', 'A poetic tale of loneliness and friendship.', 'FRENCH'),
+  (RANDOM_UUID(), 'Don Quixote', 'Satire', 'ADULT', 16.40, '1605-01-01', 'Miguel de Cervantes', 1072, 'Adventure, idealism, madness', 'The adventures of an idealistic knight.', 'SPANISH'),
+  (RANDOM_UUID(), 'Faust', 'Tragedy', 'ADULT', 13.30, '1808-01-01', 'Johann Wolfgang von Goethe', 450, 'Philosophy, ambition, damnation', 'A man sells his soul for unlimited knowledge.', 'GERMAN'),
+  (RANDOM_UUID(), 'The Catcher in the Rye', 'Drama', 'TEEN', 10.99, '1951-07-16', 'J.D. Salinger', 277, 'Alienation, rebellion, adolescence', 'Holden Caulfield’s story of growing up.', 'ENGLISH'),
+  (RANDOM_UUID(), 'To Kill a Mockingbird', 'Drama', 'TEEN', 12.40, '1960-07-11', 'Harper Lee', 281, 'Justice, race, morality', 'A child’s perspective on racial injustice.', 'ENGLISH'),
+  (RANDOM_UUID(), '1984', 'Dystopian', 'ADULT', 14.90, '1949-06-08', 'George Orwell', 328, 'Politics, control, freedom', 'A chilling vision of totalitarianism.', 'ENGLISH'),
+  (RANDOM_UUID(), 'The Great Gatsby', 'Drama', 'ADULT', 9.80, '1925-04-10', 'F. Scott Fitzgerald', 180, 'Wealth, love, illusion', 'A tragic story of the American dream.', 'ENGLISH'),
+  (RANDOM_UUID(), 'War and Peace', 'Historical', 'ADULT', 18.70, '1869-01-01', 'Leo Tolstoy', 1225, 'War, philosophy, society', 'Epic tale of Russian society during the Napoleonic wars.', 'OTHER'),
+  (RANDOM_UUID(), 'The Stranger', 'Philosophical', 'ADULT', 10.50, '1942-01-01', 'Albert Camus', 123, 'Absurdism, morality, alienation', 'A man faces the absurdity of life and death.', 'FRENCH'),
+  (RANDOM_UUID(), 'One Hundred Years of Solitude', 'Magical Realism', 'ADULT', 15.30, '1967-01-01', 'Gabriel García Márquez', 417, 'Family, time, destiny', 'A multigenerational saga of the Buendía family.', 'SPANISH'),
+  (RANDOM_UUID(), 'The Alchemist', 'Fable', 'TEEN', 9.99, '1988-01-01', 'Paulo Coelho', 208, 'Dreams, destiny, wisdom', 'A shepherd follows his personal legend.', 'OTHER'),
+  (RANDOM_UUID(), 'Crime and Punishment', 'Psychological', 'ADULT', 14.60, '1866-01-01', 'Fyodor Dostoevsky', 671, 'Guilt, morality, redemption', 'A murderer’s psychological torment.', 'OTHER'),
+  (RANDOM_UUID(), 'Charlotte''s Web', 'Children', 'CHILD', 7.80, '1952-10-15', 'E.B. White', 192, 'Friendship, life, sacrifice', 'A touching story about a pig and a spider.', 'ENGLISH'),
+  (RANDOM_UUID(), 'The Tale of Genji', 'Classic', 'ADULT', 21.00, '1008-01-01', 'Murasaki Shikibu', 1216, 'Court life, romance, Japan', 'One of the world’s first novels.', 'JAPANESE'),
+  (RANDOM_UUID(), 'Кайдашева сім''я', 'Satire', 'ADULT', 9.00, '1879-01-01', 'Іван Нечуй-Левицький', 200, 'Побут, гумор, родина', 'Класика українського реалізму.', 'UKRAINIAN');

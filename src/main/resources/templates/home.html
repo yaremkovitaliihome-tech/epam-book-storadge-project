@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/header :: head"></head>
+<body>
+<header  th:replace="fragments/header :: header"><meta charset="UTF-8"></header>
+
+<div class="content">
+    <main style="display: flex; align-items: flex-start; gap: 40px; padding: 20px;">
+
+        <!-- Left side filters -->
+        <aside class="filters">
+            <h3>Filters</h3>
+            <input type="text" id="search" placeholder="Search by name" style="width: 100%; margin-bottom: 10px;">
+
+            <div>
+                <h4>Genres</h4>
+                <label><input type="checkbox" name="genre" value="Fantasy"> Fantasy</label><br>
+                <label><input type="checkbox" name="genre" value="Adventure"> Adventure</label><br>
+                <label><input type="checkbox" name="genre" value="Mystery"> Mystery</label><br>
+                <label><input type="checkbox" name="genre" value="Romance"> Romance</label><br>
+                <label><input type="checkbox" name="genre" value="Horror"> Horror</label>
+            </div>
+
+            <div>
+                <h4>Age Group</h4>
+                <label><input type="checkbox" name="ageGroup" value="CHILD"> Child</label><br>
+                <label><input type="checkbox" name="ageGroup" value="TEEN"> Teen</label><br>
+                <label><input type="checkbox" name="ageGroup" value="ADULT"> Adult</label><br>
+                <label><input type="checkbox" name="ageGroup" value="UNKNOWN"> Unknown</label>
+            </div>
+
+            <div>
+                <h4>Language</h4>
+                <label><input type="checkbox" name="language" value="ENGLISH"> English</label><br>
+                <label><input type="checkbox" name="language" value="SPANISH"> Spanish</label><br>
+                <label><input type="checkbox" name="language" value="FRENCH"> French</label><br>
+                <label><input type="checkbox" name="language" value="GERMAN"> German</label><br>
+                <label><input type="checkbox" name="language" value="JAPANESE"> Japanese</label><br>
+                <label><input type="checkbox" name="language" value="UKRAINIAN"> Ukrainian</label><br>
+                <label><input type="checkbox" name="language" value="OTHER"> Other</label>
+            </div>
+
+            <div>
+                <h4>Price</h4>
+                <input type="number" id="minPrice" placeholder="min" style="width: 80px;">
+                <input type="number" id="maxPrice" placeholder="max" style="width: 80px;">
+            </div>
+
+            <button onclick="applyFilters()" style="margin-top: 10px;">Apply Filters</button>
+        </aside>
+
+        <!-- Right side book list -->
+        <section style="flex: 1;">
+            <h2>Books</h2>
+            <div id="book-list">
+                <p>Loading books...</p>
+            </div>
+            <div id="pagination" style="margin-top: 20px; display: flex; gap: 5px;"></div>
+        </section>
+
+    </main>
+</div>
+
+<footer th:replace="fragments/footer :: footer"></footer>
+<script src="/js/header.js"></script>
+<script src="/js/home.js"></script>
+</body>
+</html>

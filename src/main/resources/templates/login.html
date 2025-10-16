@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/header :: head"></head>
+
+<body class="auth-page">
+<header th:replace="fragments/header :: header"></header>
+
+<main>
+    <h2>Login</h2>
+    <form id="loginForm">
+        <div class="field">
+            <label for="email">Email:</label>
+            <input type="text" id="email" required>
+        </div>
+
+        <div class="field">
+            <label for="password">Password:</label>
+            <input type="password" id="password" required>
+        </div>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p id="message" style="color:red"></p>
+</main>
+
+<footer th:replace="fragments/footer :: footer"></footer>
+<script src="/js/login.js"></script>
+</body>
+
+</html>

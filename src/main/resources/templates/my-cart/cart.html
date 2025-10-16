@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/header :: head"></head>
+<body>
+<header th:replace="fragments/header :: header"></header>
+
+<main class="cart-page">
+    <h2>My Cart</h2>
+    <div id="cart-container">
+        <p>Loading cart...</p>
+    </div>
+
+    <div id="cart-summary">
+        <button id="place-order-btn" style="display: none;">Place Order</button>
+        <button id="clear-cart-btn" style="display: none;">Clear Cart</button>
+        <p id="cart-summary-msg"></p>
+    </div>
+</main>
+
+<footer th:replace="fragments/footer :: footer"></footer>
+
+<script src="/js/cart.js"></script>
+<script src="/js/header.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/header :: head"></head>
+<body>
+<header th:replace="fragments/header :: header"></header>
+
+<main class="orders-page">
+    <h2>My Orders</h2>
+    <div id="orders-container">
+        <p>Loading your orders...</p>
+    </div>
+</main>
+
+<footer th:replace="fragments/footer :: footer"></footer>
+
+<script src="/js/my-orders.js"></script>
+<script src="/js/header.js"></script>
+</body>
+</html>

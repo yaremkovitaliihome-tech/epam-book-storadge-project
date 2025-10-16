@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/header :: head"></head>
+<body>
+<header th:replace="fragments/header :: header"></header>
+
+<main class="admin-board">
+    <h2>Admin Board — User Management</h2>
+    <div id="users-container">
+        <p>Loading users...</p>
+    </div>
+</main>
+
+<footer th:replace="fragments/footer :: footer"></footer>
+
+<script src="/js/admin-board.js"></script>
+<script src="/js/header.js"></script>
+</body>
+</html>
