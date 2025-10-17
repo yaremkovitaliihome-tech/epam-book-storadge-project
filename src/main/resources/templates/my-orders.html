@@ -5,13 +5,26 @@
 <header th:replace="fragments/header :: header"></header>
 
 <main class="orders-page">
-    <h2>My Orders</h2>
+    <h2 th:text="#{orders.title}">My Orders</h2>
     <div id="orders-container">
-        <p>Loading your orders...</p>
+        <p th:text="#{orders.loading}">Loading your orders...</p>
     </div>
 </main>
 
 <footer th:replace="fragments/footer :: footer"></footer>
+
+<!-- Локалізовані тексти -->
+<script th:inline="javascript">
+    const i18n = {
+        pleaseLogin: [[#{orders.pleaseLogin}]],
+        errorLoad: [[#{orders.errorLoad}]],
+        empty: [[#{orders.empty}]],
+        date: [[#{orders.date}]],
+        status: [[#{orders.status}]],
+        total: [[#{orders.total}]],
+        books: [[#{orders.books}]]
+    };
+</script>
 
 <script src="/js/my-orders.js"></script>
 <script src="/js/header.js"></script>

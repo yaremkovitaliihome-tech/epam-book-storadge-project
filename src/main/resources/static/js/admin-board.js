@@ -5,7 +5,7 @@ async function loadUsers() {
   const container = document.getElementById("users-container");
 
   if (!token) {
-    container.innerHTML = `<p>Please <a href="/login">log in</a> as admin to access this board.</p>`;
+    container.innerHTML = `<p>${i18n.pleaseLogin.replace('{login}', '<a href="/login">login</a>')}</p>`;
     return;
   }
 
@@ -17,27 +17,26 @@ async function loadUsers() {
       }
     });
 
-    if (!response.ok) throw new Error("Failed to load users");
+    if (!response.ok) throw new Error(i18n.errorLoad);
 
     const users = await response.json();
     container.innerHTML = "";
 
     if (users.length === 0) {
-      container.innerHTML = "<p>No users found.</p>";
+      container.innerHTML = `<p>${i18n.empty}</p>`;
       return;
     }
 
-    // таблиця користувачів
     const table = document.createElement("table");
     const headerRow = `
       <tr>
-        <th>Name</th>
-        <th>Email</th>
-        <th>Phone</th>
-        <th>Role</th>
-        <th>Balance</th>
-        <th>Status</th>
-        <th>Action</th>
+        <th>${i18n.name}</th>
+        <th>${i18n.email}</th>
+        <th>${i18n.phone}</th>
+        <th>${i18n.role}</th>
+        <th>${i18n.balance}</th>
+        <th>${i18n.status}</th>
+        <th>${i18n.action}</th>
       </tr>
     `;
     table.innerHTML = headerRow;
@@ -46,8 +45,8 @@ async function loadUsers() {
       const tr = document.createElement("tr");
       tr.dataset.id = user.id;
 
-      const statusText = user.enabled ? "Active" : "Blocked";
-      const actionText = user.enabled ? "Block" : "Unblock";
+      const statusText = user.enabled ? i18n.active : i18n.blocked;
+      const actionText = user.enabled ? i18n.block : i18n.unblock;
       const actionClass = user.enabled ? "block-btn" : "unblock-btn";
 
       tr.innerHTML = `
@@ -70,7 +69,6 @@ async function loadUsers() {
   }
 }
 
-// слухач для кнопок Block / Unblock
 document.addEventListener("click", async (event) => {
   if (event.target.classList.contains("block-btn") || event.target.classList.contains("unblock-btn")) {
     const token = localStorage.getItem("token");
@@ -81,26 +79,24 @@ document.addEventListener("click", async (event) => {
 
     try {
       const url = isBlock ? `/users/${userId}/disable` : `/users/${userId}/enable`;
-
       const response = await fetch(url, {
         method: "PATCH",
         headers: { "Authorization": "Bearer " + token }
       });
 
-      if (!response.ok) throw new Error("Failed to update user status");
+      if (!response.ok) throw new Error(i18n.updateFail);
 
-      // оновити UI без перезавантаження
       const row = event.target.closest("tr");
       const statusCell = row.querySelector(".user-status");
 
       if (isBlock) {
-        statusCell.textContent = "Blocked";
-        event.target.textContent = "Unblock";
+        statusCell.textContent = i18n.blocked;
+        event.target.textContent = i18n.unblock;
         event.target.classList.remove("block-btn");
         event.target.classList.add("unblock-btn");
       } else {
-        statusCell.textContent = "Active";
-        event.target.textContent = "Block";
+        statusCell.textContent = i18n.active;
+        event.target.textContent = i18n.block;
         event.target.classList.remove("unblock-btn");
         event.target.classList.add("block-btn");
       }

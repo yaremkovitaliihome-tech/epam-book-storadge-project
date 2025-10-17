@@ -6,11 +6,32 @@
 
 <main style="padding: 20px;">
     <div id="book-details">
-        <p>Loading book details...</p>
+        <p th:text="#{bookDetails.loading}">Loading book details...</p>
     </div>
 </main>
 
 <footer th:replace="fragments/footer :: footer"></footer>
+
+<!-- Локалізовані тексти -->
+<script th:inline="javascript">
+    const i18n = {
+        loading: [[#{bookDetails.loading}]],
+        errorLoad: [[#{bookDetails.errorLoad}]],
+        author: [[#{bookDetails.author}]],
+        genre: [[#{bookDetails.genre}]],
+        language: [[#{bookDetails.language}]],
+        ageGroup: [[#{bookDetails.ageGroup}]],
+        pages: [[#{bookDetails.pages}]],
+        price: [[#{bookDetails.price}]],
+        publicationDate: [[#{bookDetails.publicationDate}]],
+        description: [[#{bookDetails.description}]],
+        back: [[#{bookDetails.back}]],
+        buy: [[#{bookDetails.buy}]],
+        pleaseLogin: [[#{bookDetails.pleaseLogin}]],
+        addSuccess: [[#{bookDetails.addSuccess}]],
+        addFail: [[#{bookDetails.addFail}]]
+    };
+</script>
 
 <script src="/js/book-details.js"></script>
 <script src="/js/header.js"></script>

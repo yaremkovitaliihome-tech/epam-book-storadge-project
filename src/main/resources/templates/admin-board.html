@@ -5,13 +5,34 @@
 <header th:replace="fragments/header :: header"></header>
 
 <main class="admin-board">
-    <h2>Admin Board — User Management</h2>
+    <h2 th:text="#{adminBoard.title}">Admin Board — User Management</h2>
     <div id="users-container">
-        <p>Loading users...</p>
+        <p th:text="#{adminBoard.loading}">Loading users...</p>
     </div>
 </main>
 
 <footer th:replace="fragments/footer :: footer"></footer>
+
+<!-- Локалізовані тексти -->
+<script th:inline="javascript">
+    const i18n = {
+        pleaseLogin: [[#{adminBoard.pleaseLogin}]],
+        errorLoad: [[#{adminBoard.errorLoad}]],
+        empty: [[#{adminBoard.empty}]],
+        name: [[#{adminBoard.name}]],
+        email: [[#{adminBoard.email}]],
+        phone: [[#{adminBoard.phone}]],
+        role: [[#{adminBoard.role}]],
+        balance: [[#{adminBoard.balance}]],
+        status: [[#{adminBoard.status}]],
+        action: [[#{adminBoard.action}]],
+        active: [[#{adminBoard.active}]],
+        blocked: [[#{adminBoard.blocked}]],
+        block: [[#{adminBoard.block}]],
+        unblock: [[#{adminBoard.unblock}]],
+        updateFail: [[#{adminBoard.updateFail}]]
+    };
+</script>
 
 <script src="/js/admin-board.js"></script>
 <script src="/js/header.js"></script>

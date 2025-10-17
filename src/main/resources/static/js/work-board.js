@@ -5,7 +5,7 @@ async function loadNotCreatedOrders() {
   const container = document.getElementById("work-orders-container");
 
   if (!token) {
-    container.innerHTML = `<p>Please <a href="/login">log in</a> to view the board.</p>`;
+    container.innerHTML = `<p>${i18n.pleaseLogin.replace('{login}', '<a href="/login">login</a>')}</p>`;
     return;
   }
 
@@ -17,22 +17,22 @@ async function loadNotCreatedOrders() {
       }
     });
 
-    if (!response.ok) throw new Error("Failed to load orders");
+    if (!response.ok) throw new Error(i18n.errorLoad);
 
     const orders = await response.json();
     container.innerHTML = "";
 
     if (orders.length === 0) {
-      container.innerHTML = "<p>No active orders.</p>";
+      container.innerHTML = `<p>${i18n.empty}</p>`;
       return;
     }
 
-    // сортуємо — нові зверху
     orders.sort((a, b) => new Date(b.orderDate) - new Date(a.orderDate));
 
     orders.forEach(order => {
-      const div = document.createElement("div"); // створюємо новий div для кожного ордера
+      const div = document.createElement("div");
       div.classList.add("work-order-card");
+
       const booksHtml = (order.books ?? [])
         .map(book => `
           <li>
@@ -43,41 +43,40 @@ async function loadNotCreatedOrders() {
                    value="${book.quantity}"
                    min="1" />
             × $${book.price}
-            <button class="delete-item-btn" data-id="${book.bookItemId}">Delete</button>
+            <button class="delete-item-btn" data-id="${book.bookItemId}">${i18n.deleteItem}</button>
           </li>
         `)
         .join("");
 
       const clientHtml = `
-        <p><b>Client:</b> ${order.clientName}</p>
-        <p><b>Client email:</b> ${order.clientEmail}</p>
-        <p><b>Phone:</b> ${order.clientPhone}</p>
+        <p><b>${i18n.client}:</b> ${order.clientName}</p>
+        <p><b>${i18n.clientEmail}:</b> ${order.clientEmail}</p>
+        <p><b>${i18n.phone}:</b> ${order.clientPhone}</p>
       `;
 
       const employeeHtml = `
-        <p><b>Employee:</b> ${order.employeeName ?? "—"}</p>
-        <p><b>Employee email:</b> ${order.employeeEmail ?? "—"}</p>
+        <p><b>${i18n.employee}:</b> ${order.employeeName ?? "—"}</p>
+        <p><b>${i18n.employeeEmail}:</b> ${order.employeeEmail ?? "—"}</p>
       `;
 
       div.innerHTML = `
-        <p><b>Order ID:</b> ${order.orderId}</p>
+        <p><b>${i18n.orderId}:</b> ${order.orderId}</p>
         ${clientHtml}
         ${employeeHtml}
-        <p><b>Date:</b> ${new Date(order.orderDate).toLocaleString()}</p>
-        <p class="order-status"><b>Status:</b> ${order.status}</p>
-        <p class="total-price"><b>Total Price:</b> $${order.totalPrice}</p>
+        <p><b>${i18n.date}:</b> ${new Date(order.orderDate).toLocaleString()}</p>
+        <p class="order-status"><b>${i18n.status}:</b> ${order.status}</p>
+        <p class="total-price"><b>${i18n.total}:</b> $${order.totalPrice}</p>
         <details>
-          <summary>Books</summary>
+          <summary>${i18n.books}</summary>
           <ul>${booksHtml}</ul>
         </details>
-        <button class="complete-btn" data-id="${order.orderId}">Mark as Completed</button>
-        <button class="cancel-btn" data-id="${order.orderId}">Cancel Order</button>
+        <button class="complete-btn" data-id="${order.orderId}">${i18n.complete}</button>
+        <button class="cancel-btn" data-id="${order.orderId}">${i18n.cancel}</button>
       `;
 
       container.appendChild(div);
     });
 
-    // обробники кнопок
     document.querySelectorAll(".complete-btn").forEach(btn =>
       btn.addEventListener("click", async () =>
         await updateOrderStatus(btn.dataset.id, "COMPLETED", token)
@@ -106,15 +105,14 @@ async function updateOrderStatus(orderId, status, token) {
       body: JSON.stringify({ status })
     });
 
-    if (!response.ok) throw new Error("Failed to update order status");
+    if (!response.ok) throw new Error(i18n.updateFail);
 
     const updatedOrder = await response.json();
 
-    // оновлюємо статус прямо на сторінці
-    const div = document.querySelector(`[data-id="${orderId}"]`).closest("div");
-    const statusElem = div.querySelector(".order-status");
+    const div = document.querySelector(`[data-id="${orderId}"]`)?.closest("div");
+    const statusElem = div?.querySelector(".order-status");
     if (statusElem) {
-      statusElem.innerHTML = `<b>Status:</b> ${updatedOrder.status}`;
+      statusElem.innerHTML = `<b>${i18n.status}:</b> ${updatedOrder.status}`;
     }
 
   } catch (err) {
@@ -122,7 +120,6 @@ async function updateOrderStatus(orderId, status, token) {
   }
 }
 
-// слухач для зміни quantity
 document.addEventListener("input", async (event) => {
   if (event.target.classList.contains("quantity-input")) {
     const token = localStorage.getItem("token");
@@ -132,7 +129,6 @@ document.addEventListener("input", async (event) => {
     if (!token || !itemId || isNaN(newQuantity) || newQuantity < 1) return;
 
     try {
-      // 1) PATCH — оновлення кількості
       const patchResp = await fetch(`/orders/items/${itemId}`, {
         method: "PATCH",
         headers: {
@@ -142,18 +138,14 @@ document.addEventListener("input", async (event) => {
         body: JSON.stringify({ quantity: newQuantity })
       });
 
-      if (!patchResp.ok) throw new Error("Failed to update quantity");
-
-      // 2) GET — оновлення поточних ордерів і цін
+      if (!patchResp.ok) throw new Error(i18n.updateFail);
       await refreshOrdersData(token);
-
     } catch (err) {
-      alert("Error updating quantity: " + err.message);
+      alert(i18n.updateFail + ": " + err.message);
     }
   }
 });
 
-// підтягнути актуальні total price і кількість
 async function refreshOrdersData(token) {
   try {
     const response = await fetch(`/orders/status/not-created`, {
@@ -163,23 +155,18 @@ async function refreshOrdersData(token) {
       }
     });
 
-    if (!response.ok) throw new Error("Failed to refresh data");
+    if (!response.ok) throw new Error(i18n.refreshFail);
 
     const updatedOrders = await response.json();
 
     updatedOrders.forEach(order => {
-      // шукаємо відповідний div
       const orderDiv = [...document.querySelectorAll("#work-orders-container > div")]
         .find(d => d.innerHTML.includes(order.orderId));
       if (!orderDiv) return;
 
-      // оновити total price
       const totalElem = orderDiv.querySelector(".total-price");
-      if (totalElem) {
-        totalElem.innerHTML = `<b>Total Price:</b> $${order.totalPrice}`;
-      }
+      if (totalElem) totalElem.innerHTML = `<b>${i18n.total}:</b> $${order.totalPrice}`;
 
-      // оновити кількість у кожній книжці
       const inputs = orderDiv.querySelectorAll(".quantity-input");
       order.books.forEach(book => {
         const input = [...inputs].find(i => i.dataset.id === book.bookItemId);
@@ -188,18 +175,17 @@ async function refreshOrdersData(token) {
     });
 
   } catch (err) {
-    console.error("Failed to refresh orders:", err);
+    console.error(i18n.refreshFail, err);
   }
 }
-// слухач для кнопки видалення book item
+
 document.addEventListener("click", async (event) => {
   if (event.target.classList.contains("delete-item-btn")) {
     const token = localStorage.getItem("token");
     const itemId = event.target.dataset.id;
 
     if (!token || !itemId) return;
-
-    if (!confirm("Are you sure you want to delete this item?")) return;
+    if (!confirm(i18n.confirmDelete)) return;
 
     try {
       const response = await fetch(`/orders/items/${itemId}`, {
@@ -207,17 +193,14 @@ document.addEventListener("click", async (event) => {
         headers: { "Authorization": "Bearer " + token }
       });
 
-      if (!response.ok) throw new Error("Failed to delete item");
+      if (!response.ok) throw new Error(i18n.deleteFail);
 
-      // видалити <li> з DOM
       const li = event.target.closest("li");
       if (li) li.remove();
-
-      // підтягнути нові дані (оновити total price)
       await refreshOrdersData(token);
 
     } catch (err) {
-      alert("Error deleting item: " + err.message);
+      alert(i18n.deleteFail + ": " + err.message);
     }
   }
 });

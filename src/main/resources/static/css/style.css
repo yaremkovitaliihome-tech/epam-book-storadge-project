@@ -747,3 +747,8 @@ main.work-board {
   background: #ddd;               /* сіра роздільна лінія */
 }
 
+
+.auth-page main {
+    position: relative;
+    z-index: 1;
+}

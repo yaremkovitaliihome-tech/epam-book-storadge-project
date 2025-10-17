@@ -5,42 +5,58 @@
 <header th:replace="fragments/header :: header"></header>
 
 <main>
-    <h2>Register</h2>
+    <h2 th:text="#{register.title}">Register</h2>
 
     <form id="registerForm">
         <div class="field">
-            <label for="name">Name:</label>
-            <input type="text" id="name" required minlength="2" maxlength="100">
+            <label for="name" th:text="#{register.name}">Name:</label>
+            <input type="text" id="name" th:placeholder="#{register.namePlaceholder}" placeholder="Your name" required minlength="2" maxlength="100">
         </div>
 
         <div class="field">
-            <label for="email">Email:</label>
-            <input type="email" id="email" required>
+            <label for="email" th:text="#{register.email}">Email:</label>
+            <input type="email" id="email" th:placeholder="#{register.emailPlaceholder}" placeholder="Your email" required>
         </div>
 
         <div class="field">
-            <label for="phone">Phone:</label>
-            <input type="tel" id="phone" pattern="\d{10,}" placeholder="10+ digits" required>
+            <label for="phone" th:text="#{register.phone}">Phone:</label>
+            <input type="tel" id="phone" th:placeholder="#{register.phonePlaceholder}" placeholder="10+ digits" pattern="\d{10,}" required>
         </div>
 
         <div class="field">
-            <label for="password">Password:</label>
-            <input type="password" id="password" autocomplete="new-password" required>
+            <label for="password" th:text="#{register.password}">Password:</label>
+            <input type="password" id="password" th:placeholder="#{register.passwordPlaceholder}" placeholder="Password" autocomplete="new-password" required>
         </div>
 
         <div class="field">
-            <label for="confirm">Confirm Password:</label>
-            <input type="password" id="confirm" autocomplete="new-password" required>
+            <label for="confirm" th:text="#{register.confirm}">Confirm Password:</label>
+            <input type="password" id="confirm" th:placeholder="#{register.confirmPlaceholder}" placeholder="Confirm password" autocomplete="new-password" required>
         </div>
 
-        <button type="submit">Register</button>
+        <button type="submit" th:text="#{register.button}">Register</button>
     </form>
 
-    <p id="message" style="color:red"></p>
+    <p id="message" style="color:red" th:text="${errorMessage}"></p>
 </main>
 
 <footer th:replace="fragments/footer :: footer"></footer>
 
+<!-- Локалізовані тексти -->
+<script th:inline="javascript">
+    const i18n = {
+        requiredField: [[#{form.requiredField}]],
+        invalidEmail: [[#{register.invalidEmail}]],
+        invalidPhone: [[#{register.invalidPhone}]],
+        invalidPassword: [[#{register.invalidPassword}]],
+        passwordMismatch: [[#{register.passwordMismatch}]],
+        userExists: [[#{register.userExists}]],
+        invalidData: [[#{register.invalidData}]],
+        serverError: [[#{register.serverError}]],
+        failed: [[#{register.failed}]],
+        success: [[#{register.success}]]
+    };
+</script>
+<script src="/js/header.js"></script>
 <script src="/js/register.js"></script>
 </body>
 </html>

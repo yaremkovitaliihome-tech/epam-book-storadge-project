@@ -5,13 +5,31 @@
 <header th:replace="fragments/header :: header"></header>
 
 <main class="employee-board">
-    <h2>Orders Board</h2>
+    <h2 th:text="#{employeeBoard.title}">Orders Board</h2>
     <div id="orders-container">
-        <p>Loading orders...</p>
+        <p th:text="#{employeeBoard.loading}">Loading orders...</p>
     </div>
 </main>
 
 <footer th:replace="fragments/footer :: footer"></footer>
+
+<!-- Локалізовані тексти -->
+<script th:inline="javascript">
+    const i18n = {
+        pleaseLogin: [[#{employeeBoard.pleaseLogin}]],
+        errorLoad: [[#{employeeBoard.errorLoad}]],
+        empty: [[#{employeeBoard.empty}]],
+        client: [[#{employeeBoard.client}]],
+        clientEmail: [[#{employeeBoard.clientEmail}]],
+        phone: [[#{employeeBoard.phone}]],
+        date: [[#{employeeBoard.date}]],
+        total: [[#{employeeBoard.total}]],
+        books: [[#{employeeBoard.books}]],
+        accept: [[#{employeeBoard.accept}]],
+        assignFail: [[#{employeeBoard.assignFail}]],
+        updateFail: [[#{employeeBoard.updateFail}]]
+    };
+</script>
 
 <script src="/js/employee-board.js"></script>
 <script src="/js/header.js"></script>

@@ -5,19 +5,38 @@
 <header th:replace="fragments/header :: header"></header>
 
 <main class="cart-page">
-    <h2>My Cart</h2>
+    <h2 th:text="#{cart.title}">My Cart</h2>
     <div id="cart-container">
-        <p>Loading cart...</p>
+        <p th:text="#{cart.loading}">Loading cart...</p>
     </div>
 
     <div id="cart-summary">
-        <button id="place-order-btn" style="display: none;">Place Order</button>
-        <button id="clear-cart-btn" style="display: none;">Clear Cart</button>
+        <button id="place-order-btn" style="display: none;" th:text="#{cart.placeOrder}">Place Order</button>
+        <button id="clear-cart-btn" style="display: none;" th:text="#{cart.clearCart}">Clear Cart</button>
         <p id="cart-summary-msg"></p>
     </div>
 </main>
 
 <footer th:replace="fragments/footer :: footer"></footer>
+
+<!-- локалізовані константи -->
+<script th:inline="javascript">
+    const i18n = {
+        pleaseLogin: [[#{cart.pleaseLogin}]],
+        errorLoad: [[#{cart.errorLoad}]],
+        empty: [[#{cart.empty}]],
+        author: [[#{cart.author}]],
+        price: [[#{cart.price}]],
+        quantity: [[#{cart.quantity}]],
+        remove: [[#{cart.remove}]],
+        total: [[#{cart.total}]],
+        placing: [[#{cart.placing}]],
+        placeOrder: [[#{cart.placeOrder}]],
+        orderSuccess: [[#{cart.orderSuccess}]],
+        orderFail: [[#{cart.orderFail}]],
+        updateFail: [[#{cart.updateFail}]]
+    };
+</script>
 
 <script src="/js/cart.js"></script>
 <script src="/js/header.js"></script>

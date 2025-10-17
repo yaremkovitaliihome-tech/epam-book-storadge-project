@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () => loadBooks(currentPage));
 async function loadBooks(page, params = '') {
   try {
     const response = await fetch(`/books?page=${page}&${params}`);
-    if (!response.ok) throw new Error('Failed to load books');
+    if (!response.ok) throw new Error(i18n.errorLoad);
 
     const data = await response.json();
     const books = data.content;
@@ -17,7 +17,7 @@ async function loadBooks(page, params = '') {
     list.innerHTML = '';
 
     if (!books || books.length === 0) {
-      list.innerHTML = '<p>No books found</p>';
+      list.innerHTML = `<p>${i18n.noBooks}</p>`;
       renderPagination();
       return;
     }
@@ -27,13 +27,13 @@ async function loadBooks(page, params = '') {
       div.classList.add('book');
       div.innerHTML = `
         <h3>${book.name}</h3>
-        <p><b>Author:</b> ${book.author}</p>
-        <p><b>Genre:</b> ${book.genre}</p>
-        <p><b>Language:</b> ${book.language}</p>
-        <p><b>Age Group:</b> ${book.ageGroup}</p>
-        <p><b>Price:</b> $${book.price}</p>
-        <button onclick="viewDetails('${book.id}')">Details</button>
-        <button onclick="addToCart('${book.id}')">Buy</button>
+        <p><b>${i18n.author}:</b> ${book.author}</p>
+        <p><b>${i18n.genre}:</b> ${book.genre}</p>
+        <p><b>${i18n.language}:</b> ${book.language}</p>
+        <p><b>${i18n.ageGroup}:</b> ${book.ageGroup}</p>
+        <p><b>${i18n.price}:</b> $${book.price}</p>
+        <button onclick="viewDetails('${book.id}')">${i18n.details}</button>
+        <button onclick="addToCart('${book.id}')">${i18n.buy}</button>
         <hr>
       `;
       list.appendChild(div);
@@ -50,7 +50,7 @@ function renderPagination(params = '') {
   container.innerHTML = '';
 
   const prev = document.createElement('button');
-  prev.textContent = 'Prev';
+  prev.textContent = i18n.prev;
   prev.disabled = currentPage === 0;
   prev.onclick = () => loadBooks(currentPage - 1, params);
   container.appendChild(prev);
@@ -66,19 +66,8 @@ function renderPagination(params = '') {
     container.appendChild(btn);
   }
 
-  if (end < totalPages - 1) {
-    const dots = document.createElement('span');
-    dots.textContent = '...';
-    container.appendChild(dots);
-
-    const last = document.createElement('button');
-    last.textContent = totalPages;
-    last.onclick = () => loadBooks(totalPages - 1, params);
-    container.appendChild(last);
-  }
-
   const next = document.createElement('button');
-  next.textContent = 'Next';
+  next.textContent = i18n.next;
   next.disabled = currentPage >= totalPages - 1;
   next.onclick = () => loadBooks(currentPage + 1, params);
   container.appendChild(next);
@@ -111,13 +100,10 @@ function viewDetails(id) {
 function addToCart(bookId) {
   const token = localStorage.getItem("token");
   if (!token) {
-    alert("Please log in to add books to your cart.");
+    alert(i18n.pleaseLogin);
     window.location.href = "/login";
     return;
   }
-
-  const payload = JSON.parse(atob(token.split(".")[1]));
-  const userId = payload.id;
 
   fetch(`/cart`, {
     method: "POST",
@@ -131,9 +117,9 @@ function addToCart(bookId) {
     })
   })
     .then(r => {
-      if (!r.ok) throw new Error("Failed to add book to cart");
+      if (!r.ok) throw new Error(i18n.failedToAdd);
       return r.json();
     })
-    .then(data => alert(`Book "${data.book.name}" added to cart!`))
+    .then(data => alert(`${i18n.addedToCart.replace('{book}', data.book.name)}`))
     .catch(err => alert(err.message));
 }

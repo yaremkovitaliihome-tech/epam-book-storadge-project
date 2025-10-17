@@ -2,43 +2,62 @@ document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('registerForm');
   const message = document.getElementById('message');
 
+  const nameInput = document.getElementById('name');
+  const emailInput = document.getElementById('email');
+  const phoneInput = document.getElementById('phone');
+  const passwordInput = document.getElementById('password');
+  const confirmInput = document.getElementById('confirm');
+
+  // --- Кастомні тексти для required полів ---
+  const requiredFields = [nameInput, emailInput, phoneInput, passwordInput, confirmInput];
+  requiredFields.forEach(input => {
+    input.addEventListener('invalid', function () {
+      this.setCustomValidity(i18n.requiredField);
+    });
+    input.addEventListener('input', function () {
+      this.setCustomValidity('');
+    });
+  });
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     message.textContent = '';
     message.style.color = 'red';
 
-    const name = document.getElementById('name').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const phone = document.getElementById('phone').value.trim();
-    const password = document.getElementById('password').value;
-    const confirm = document.getElementById('confirm').value;
+    const name = nameInput.value.trim();
+    const email = emailInput.value.trim();
+    const phone = phoneInput.value.trim();
+    const password = passwordInput.value;
+    const confirm = confirmInput.value;
 
-    // Перевірка email
+    // --- Перевірки ---
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
-      message.textContent = "Invalid email format.";
+      message.textContent = i18n.invalidEmail;
+      emailInput.focus();
       return;
     }
 
-    // Перевірка телефону — мінімум 10 символів (будь-яких)
     if (phone.length < 10) {
-      message.textContent = "Phone must contain at least 10 characters.";
+      message.textContent = i18n.invalidPhone;
+      phoneInput.focus();
       return;
     }
 
-    // Перевірка пароля
     const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
     if (!passwordRegex.test(password)) {
-      message.textContent =
-        "Password must be at least 8 chars, include upper, lower case letters and a number.";
+      message.textContent = i18n.invalidPassword;
+      passwordInput.focus();
       return;
     }
 
     if (password !== confirm) {
-      message.textContent = "Passwords do not match!";
+      message.textContent = i18n.passwordMismatch;
+      confirmInput.focus();
       return;
     }
 
+    // --- Запит до бекенду ---
     try {
       const response = await fetch('/auth/register', {
         method: 'POST',
@@ -46,28 +65,18 @@ document.addEventListener('DOMContentLoaded', () => {
         body: JSON.stringify({ name, email, phone, password })
       });
 
-    if (!response.ok) {
-      const errText = await response.text();
-      const code = response.status;
-
-      if (code === 409) throw new Error("A user with this email already exists.");
-      if (code === 400) throw new Error("Invalid registration data.");
-      if (code === 500) throw new Error("Server error, please try again later.");
-
-      try {
-        const errJson = JSON.parse(errText);
-        throw new Error(errJson.message || 'Registration failed');
-      } catch {
-        const match = errText.match(/"message"\s*:\s*"([^"]+)"/);
-        if (match) throw new Error(match[1]);
-        throw new Error('Registration failed');
+      if (!response.ok) {
+        const code = response.status;
+        if (code === 409) throw new Error(i18n.userExists);
+        if (code === 400) throw new Error(i18n.invalidData);
+        if (code === 500) throw new Error(i18n.serverError);
+        throw new Error(i18n.failed);
       }
-    }
-
 
       message.style.color = 'green';
-      message.textContent = "Registration successful! Redirecting to login...";
+      message.textContent = i18n.success;
       setTimeout(() => window.location.href = '/login', 1500);
+
     } catch (err) {
       message.style.color = 'red';
       message.textContent = err.message;

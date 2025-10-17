@@ -5,13 +5,39 @@
 <header th:replace="fragments/header :: header"></header>
 
 <main class="work-board">
-    <h2>Work Board</h2>
+    <h2 th:text="#{workBoard.title}">Work Board</h2>
     <div id="work-orders-container">
-        <p>Loading orders...</p>
+        <p th:text="#{workBoard.loading}">Loading orders...</p>
     </div>
 </main>
 
 <footer th:replace="fragments/footer :: footer"></footer>
+
+<!-- Локалізовані тексти -->
+<script th:inline="javascript">
+    const i18n = {
+        pleaseLogin: [[#{workBoard.pleaseLogin}]],
+        errorLoad: [[#{workBoard.errorLoad}]],
+        empty: [[#{workBoard.empty}]],
+        client: [[#{workBoard.client}]],
+        clientEmail: [[#{workBoard.clientEmail}]],
+        phone: [[#{workBoard.phone}]],
+        employee: [[#{workBoard.employee}]],
+        employeeEmail: [[#{workBoard.employeeEmail}]],
+        orderId: [[#{workBoard.orderId}]],
+        date: [[#{workBoard.date}]],
+        status: [[#{workBoard.status}]],
+        total: [[#{workBoard.total}]],
+        books: [[#{workBoard.books}]],
+        deleteItem: [[#{workBoard.deleteItem}]],
+        complete: [[#{workBoard.complete}]],
+        cancel: [[#{workBoard.cancel}]],
+        confirmDelete: [[#{workBoard.confirmDelete}]],
+        updateFail: [[#{workBoard.updateFail}]],
+        deleteFail: [[#{workBoard.deleteFail}]],
+        refreshFail: [[#{workBoard.refreshFail}]]
+    };
+</script>
 
 <script src="/js/work-board.js"></script>
 <script src="/js/header.js"></script>

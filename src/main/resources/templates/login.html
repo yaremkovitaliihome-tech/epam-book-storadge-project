@@ -6,26 +6,37 @@
 <header th:replace="fragments/header :: header"></header>
 
 <main>
-    <h2>Login</h2>
+    <h2 th:text="#{login.title}">Login</h2>
     <form id="loginForm">
         <div class="field">
-            <label for="email">Email:</label>
-            <input type="text" id="email" required>
+            <label for="email" th:text="#{login.email}">Email:</label>
+            <input type="text" id="email" th:placeholder="#{login.emailPlaceholder}" placeholder="Email" required>
         </div>
 
         <div class="field">
-            <label for="password">Password:</label>
-            <input type="password" id="password" required>
+            <label for="password" th:text="#{login.password}">Password:</label>
+            <input type="password" id="password" th:placeholder="#{login.passwordPlaceholder}" placeholder="Password" required>
         </div>
 
-        <button type="submit">Login</button>
+        <button type="submit" th:text="#{login.button}">Login</button>
     </form>
 
-    <p id="message" style="color:red"></p>
+    <p id="message" style="color:red" th:text="${errorMessage}"></p>
 </main>
 
 <footer th:replace="fragments/footer :: footer"></footer>
+
+<!-- Локалізовані тексти -->
+<script th:inline="javascript">
+    const i18n = {
+      requiredField: [[#{form.requiredField}]],
+      invalidCredentials: [[#{login.invalidCredentials}]],
+      loginFailed: [[#{login.loginFailed}]],
+      unexpectedError: [[#{login.unexpectedError}]],
+      successRedirect: [[#{login.successRedirect}]]
+    };
+</script>
+<script src="/js/header.js"></script>
 <script src="/js/login.js"></script>
 </body>
-
 </html>

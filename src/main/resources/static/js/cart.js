@@ -7,7 +7,7 @@ async function loadCart() {
   const clearCartBtn = document.getElementById("clear-cart-btn");
 
   if (!token) {
-    container.innerHTML = `<p>Please <a href="/login">log in</a> to view your cart.</p>`;
+    container.innerHTML = `<p>${i18n.pleaseLogin.replace('{login}', '<a href="/login">login</a>')}</p>`;
     return;
   }
 
@@ -15,13 +15,13 @@ async function loadCart() {
     const response = await fetch("/cart", {
       headers: { "Authorization": "Bearer " + token }
     });
-    if (!response.ok) throw new Error("Failed to load cart.");
+    if (!response.ok) throw new Error(i18n.errorLoad);
 
     const cartItems = await response.json();
     container.innerHTML = "";
 
     if (cartItems.length === 0) {
-      container.innerHTML = "<p>Your cart is empty.</p>";
+      container.innerHTML = `<p>${i18n.empty}</p>`;
       placeOrderBtn.style.display = "none";
       clearCartBtn.style.display = "none";
       return;
@@ -38,19 +38,19 @@ async function loadCart() {
 
       div.innerHTML = `
         <h3>${item.book.name}</h3>
-        <p><b>Author:</b> ${item.book.author}</p>
-        <p><b>Price:</b> $${item.book.price}</p>
-        <label>Quantity:
+        <p><b>${i18n.author}:</b> ${item.book.author}</p>
+        <p><b>${i18n.price}:</b> $${item.book.price}</p>
+        <label>${i18n.quantity}:
           <input type="number" min="1" value="${item.quantity}" style="width:60px"
                  onchange="updateQuantity('${item.id}', this.value)">
         </label>
-        <button onclick="removeItem('${item.id}')">Remove</button>
+        <button onclick="removeItem('${item.id}')">${i18n.remove}</button>
       `;
       container.appendChild(div);
     });
 
     const summary = document.createElement("p");
-    summary.innerHTML = `<b>Total:</b> $${total.toFixed(2)}`;
+    summary.innerHTML = `<b>${i18n.total}:</b> $${total.toFixed(2)}`;
     container.appendChild(summary);
 
     placeOrderBtn.style.display = "inline-block";
@@ -74,11 +74,11 @@ function updateQuantity(cartItemId, quantity) {
     body: JSON.stringify({ quantity: parseInt(quantity) })
   })
     .then(r => {
-      if (!r.ok) throw new Error("Failed to update quantity");
+      if (!r.ok) throw new Error(i18n.updateFail);
       return r.json();
     })
     .then(() => loadCart())
-    .catch(() => {}); // без alert
+    .catch(() => {});
 }
 
 function removeItem(cartItemId) {
@@ -107,25 +107,25 @@ function placeOrder() {
   const msg = document.getElementById("cart-summary-msg");
 
   btn.disabled = true;
-  btn.textContent = "Placing...";
+  btn.textContent = i18n.placing;
 
   fetch("/orders/user/cart", {
     method: "POST",
     headers: { "Authorization": "Bearer " + token }
   })
     .then(r => {
-      if (!r.ok) throw new Error("Failed to place order");
+      if (!r.ok) throw new Error(i18n.orderFail);
       return r.json();
     })
     .then(() => {
-      if (msg) msg.textContent = "Order placed successfully! Redirecting...";
+      msg.textContent = i18n.orderSuccess;
       setTimeout(() => (window.location.href = "/"), 500);
     })
     .catch(() => {
-      if (msg) msg.textContent = "Failed to place order.";
+      msg.textContent = i18n.orderFail;
     })
     .finally(() => {
       btn.disabled = false;
-      btn.textContent = "Place Order";
+      btn.textContent = i18n.placeOrder;
     });
 }

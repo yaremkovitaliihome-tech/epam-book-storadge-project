@@ -5,22 +5,22 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     try {
         const response = await fetch(`/books/${bookId}`);
-        if (!response.ok) throw new Error("Failed to load book details");
+        if (!response.ok) throw new Error(i18n.errorLoad);
 
         const book = await response.json();
 
         container.innerHTML = `
             <h2>${book.name}</h2>
-            <p><strong>Author:</strong> ${book.author}</p>
-            <p><strong>Genre:</strong> ${book.genre}</p>
-            <p><strong>Language:</strong> ${book.language}</p>
-            <p><strong>Age Group:</strong> ${book.ageGroup}</p>
-            <p><strong>Pages:</strong> ${book.pages}</p>
-            <p><strong>Price:</strong> $${book.price}</p>
-            <p><strong>Publication Date:</strong> ${book.publicationDate}</p>
-            <p><strong>Description:</strong> ${book.description}</p>
-            <button onclick="window.history.back()">Back</button>
-            <button onclick="addToCart('${book.id}')">Buy</button>
+            <p><strong>${i18n.author}:</strong> ${book.author}</p>
+            <p><strong>${i18n.genre}:</strong> ${book.genre}</p>
+            <p><strong>${i18n.language}:</strong> ${book.language}</p>
+            <p><strong>${i18n.ageGroup}:</strong> ${book.ageGroup}</p>
+            <p><strong>${i18n.pages}:</strong> ${book.pages}</p>
+            <p><strong>${i18n.price}:</strong> $${book.price}</p>
+            <p><strong>${i18n.publicationDate}:</strong> ${book.publicationDate}</p>
+            <p><strong>${i18n.description}:</strong> ${book.description}</p>
+            <button onclick="window.history.back()">${i18n.back}</button>
+            <button onclick="addToCart('${book.id}')">${i18n.buy}</button>
         `;
     } catch (err) {
         container.innerHTML = `<p style="color:red">${err.message}</p>`;
@@ -30,13 +30,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 function addToCart(bookId) {
   const token = localStorage.getItem("token");
   if (!token) {
-    alert("Please log in to add books to your cart.");
+    alert(i18n.pleaseLogin);
     window.location.href = "/login";
     return;
   }
-
-  const payload = JSON.parse(atob(token.split(".")[1]));
-  const userId = payload.id;
 
   fetch(`/cart`, {
     method: "POST",
@@ -50,10 +47,9 @@ function addToCart(bookId) {
     })
   })
     .then(r => {
-      if (!r.ok) throw new Error("Failed to add book to cart");
+      if (!r.ok) throw new Error(i18n.addFail);
       return r.json();
     })
-    .then(data => alert(`Book "${data.book.name}" added to cart!`))
+    .then(data => alert(i18n.addSuccess.replace("{name}", data.book.name)))
     .catch(err => alert(err.message));
 }
-

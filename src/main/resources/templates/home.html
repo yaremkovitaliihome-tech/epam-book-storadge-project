@@ -2,58 +2,58 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head th:replace="fragments/header :: head"></head>
 <body>
-<header  th:replace="fragments/header :: header"><meta charset="UTF-8"></header>
+<header th:replace="fragments/header :: header"><meta charset="UTF-8"></header>
 
 <div class="content">
     <main style="display: flex; align-items: flex-start; gap: 40px; padding: 20px;">
 
         <!-- Left side filters -->
         <aside class="filters">
-            <h3>Filters</h3>
-            <input type="text" id="search" placeholder="Search by name" style="width: 100%; margin-bottom: 10px;">
+            <h3 th:text="#{filters.title}">Filters</h3>
+            <input type="text" id="search" th:placeholder="#{filters.searchPlaceholder}" placeholder="Search by name" style="width: 100%; margin-bottom: 10px;">
 
             <div>
-                <h4>Genres</h4>
-                <label><input type="checkbox" name="genre" value="Fantasy"> Fantasy</label><br>
-                <label><input type="checkbox" name="genre" value="Adventure"> Adventure</label><br>
-                <label><input type="checkbox" name="genre" value="Mystery"> Mystery</label><br>
-                <label><input type="checkbox" name="genre" value="Romance"> Romance</label><br>
-                <label><input type="checkbox" name="genre" value="Horror"> Horror</label>
+                <h4 th:text="#{filters.genres}">Genres</h4>
+                <label><input type="checkbox" name="genre" value="Fantasy"> <span th:text="#{filters.genre.fantasy}">Fantasy</span></label><br>
+                <label><input type="checkbox" name="genre" value="Adventure"> <span th:text="#{filters.genre.adventure}">Adventure</span></label><br>
+                <label><input type="checkbox" name="genre" value="Mystery"> <span th:text="#{filters.genre.mystery}">Mystery</span></label><br>
+                <label><input type="checkbox" name="genre" value="Romance"> <span th:text="#{filters.genre.romance}">Romance</span></label><br>
+                <label><input type="checkbox" name="genre" value="Horror"> <span th:text="#{filters.genre.horror}">Horror</span></label>
             </div>
 
             <div>
-                <h4>Age Group</h4>
-                <label><input type="checkbox" name="ageGroup" value="CHILD"> Child</label><br>
-                <label><input type="checkbox" name="ageGroup" value="TEEN"> Teen</label><br>
-                <label><input type="checkbox" name="ageGroup" value="ADULT"> Adult</label><br>
-                <label><input type="checkbox" name="ageGroup" value="UNKNOWN"> Unknown</label>
+                <h4 th:text="#{filters.ageGroup}">Age Group</h4>
+                <label><input type="checkbox" name="ageGroup" value="CHILD"> <span th:text="#{filters.ageGroup.child}">Child</span></label><br>
+                <label><input type="checkbox" name="ageGroup" value="TEEN"> <span th:text="#{filters.ageGroup.teen}">Teen</span></label><br>
+                <label><input type="checkbox" name="ageGroup" value="ADULT"> <span th:text="#{filters.ageGroup.adult}">Adult</span></label><br>
+                <label><input type="checkbox" name="ageGroup" value="UNKNOWN"> <span th:text="#{filters.ageGroup.unknown}">Unknown</span></label>
             </div>
 
             <div>
-                <h4>Language</h4>
-                <label><input type="checkbox" name="language" value="ENGLISH"> English</label><br>
-                <label><input type="checkbox" name="language" value="SPANISH"> Spanish</label><br>
-                <label><input type="checkbox" name="language" value="FRENCH"> French</label><br>
-                <label><input type="checkbox" name="language" value="GERMAN"> German</label><br>
-                <label><input type="checkbox" name="language" value="JAPANESE"> Japanese</label><br>
-                <label><input type="checkbox" name="language" value="UKRAINIAN"> Ukrainian</label><br>
-                <label><input type="checkbox" name="language" value="OTHER"> Other</label>
+                <h4 th:text="#{filters.language}">Language</h4>
+                <label><input type="checkbox" name="language" value="ENGLISH"> <span th:text="#{filters.language.english}">English</span></label><br>
+                <label><input type="checkbox" name="language" value="SPANISH"> <span th:text="#{filters.language.spanish}">Spanish</span></label><br>
+                <label><input type="checkbox" name="language" value="FRENCH"> <span th:text="#{filters.language.french}">French</span></label><br>
+                <label><input type="checkbox" name="language" value="GERMAN"> <span th:text="#{filters.language.german}">German</span></label><br>
+                <label><input type="checkbox" name="language" value="JAPANESE"> <span th:text="#{filters.language.japanese}">Japanese</span></label><br>
+                <label><input type="checkbox" name="language" value="UKRAINIAN"> <span th:text="#{filters.language.ukrainian}">Ukrainian</span></label><br>
+                <label><input type="checkbox" name="language" value="OTHER"> <span th:text="#{filters.language.other}">Other</span></label>
             </div>
 
             <div>
-                <h4>Price</h4>
-                <input type="number" id="minPrice" placeholder="min" style="width: 80px;">
-                <input type="number" id="maxPrice" placeholder="max" style="width: 80px;">
+                <h4 th:text="#{filters.price}">Price</h4>
+                <input type="number" id="minPrice" th:placeholder="#{filters.price.min}" placeholder="min" style="width: 80px;">
+                <input type="number" id="maxPrice" th:placeholder="#{filters.price.max}" placeholder="max" style="width: 80px;">
             </div>
 
-            <button onclick="applyFilters()" style="margin-top: 10px;">Apply Filters</button>
+            <button onclick="applyFilters()" style="margin-top: 10px;" th:text="#{filters.apply}">Apply Filters</button>
         </aside>
 
         <!-- Right side book list -->
         <section style="flex: 1;">
-            <h2>Books</h2>
+            <h2 th:text="#{books.title}">Books</h2>
             <div id="book-list">
-                <p>Loading books...</p>
+                <p th:text="#{books.loading}">Loading books...</p>
             </div>
             <div id="pagination" style="margin-top: 20px; display: flex; gap: 5px;"></div>
         </section>
@@ -62,7 +62,27 @@
 </div>
 
 <footer th:replace="fragments/footer :: footer"></footer>
-<script src="/js/header.js"></script>
+
+<!-- Додай це у HTML перед підключенням JS -->
+<script th:inline="javascript">
+    const i18n = {
+        errorLoad: [[#{books.errorLoad}]],
+        noBooks: [[#{books.noBooks}]],
+        author: [[#{books.author}]],
+        genre: [[#{books.genre}]],
+        language: [[#{books.language}]],
+        ageGroup: [[#{books.ageGroup}]],
+        price: [[#{books.price}]],
+        details: [[#{books.details}]],
+        buy: [[#{books.buy}]],
+        prev: [[#{pagination.prev}]],
+        next: [[#{pagination.next}]],
+        pleaseLogin: [[#{cart.pleaseLogin}]],
+        addedToCart: [[#{cart.addedToCart}]],
+        failedToAdd: [[#{cart.failedToAdd}]]
+    };
+</script>
 <script src="/js/home.js"></script>
+<script src="/js/header.js"></script>
 </body>
 </html>

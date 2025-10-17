@@ -5,7 +5,7 @@ async function loadClientOrders() {
   const container = document.getElementById("orders-container");
 
   if (!token) {
-    container.innerHTML = `<p>Please <a href="/login">log in</a> to view your orders.</p>`;
+    container.innerHTML = `<p>${i18n.pleaseLogin.replace('{login}', '<a href="/login">login</a>')}</p>`;
     return;
   }
 
@@ -17,13 +17,13 @@ async function loadClientOrders() {
       }
     });
 
-    if (!response.ok) throw new Error("Failed to load orders");
+    if (!response.ok) throw new Error(i18n.errorLoad);
 
     const orders = await response.json();
     container.innerHTML = "";
 
     if (orders.length === 0) {
-      container.innerHTML = "<p>You have no orders yet.</p>";
+      container.innerHTML = `<p>${i18n.empty}</p>`;
       return;
     }
 
@@ -42,11 +42,11 @@ async function loadClientOrders() {
         .join("");
 
       div.innerHTML = `
-        <p><b>Date:</b> ${new Date(order.orderDate).toLocaleString()}</p>
-        <p><b>Status:</b> <span class="status ${order.status.toLowerCase()}">${order.status}</span></p>
-        <p><b>Total Price:</b> $${order.price}</p>
+        <p><b>${i18n.date}:</b> ${new Date(order.orderDate).toLocaleString()}</p>
+        <p><b>${i18n.status}:</b> <span class="status ${order.status.toLowerCase()}">${order.status}</span></p>
+        <p><b>${i18n.total}:</b> $${order.price}</p>
         <details>
-          <summary>Books</summary>
+          <summary>${i18n.books}</summary>
           <ul>${booksHtml}</ul>
         </details>
       `;

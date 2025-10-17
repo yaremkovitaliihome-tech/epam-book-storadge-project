@@ -5,7 +5,7 @@ async function loadCreatedOrders() {
   const container = document.getElementById("orders-container");
 
   if (!token) {
-    container.innerHTML = `<p>Please <a href="/login">log in</a> to view the board.</p>`;
+    container.innerHTML = `<p>${i18n.pleaseLogin.replace('{login}', '<a href="/login">login</a>')}</p>`;
     return;
   }
 
@@ -17,13 +17,13 @@ async function loadCreatedOrders() {
       }
     });
 
-    if (!response.ok) throw new Error("Failed to load orders");
+    if (!response.ok) throw new Error(i18n.errorLoad);
 
     const orders = await response.json();
     container.innerHTML = "";
 
     if (orders.length === 0) {
-      container.innerHTML = "<p>No new orders available.</p>";
+      container.innerHTML = `<p>${i18n.empty}</p>`;
       return;
     }
 
@@ -41,17 +41,17 @@ async function loadCreatedOrders() {
 
       div.innerHTML = `
         <div class="order-top">
-          <p><b>Client:</b> ${order.clientName}</p>
-          <p><b>Email:</b> ${order.clientEmail}</p>
-          <p><b>Phone:</b> ${order.clientPhone}</p>
-          <p><b>Date:</b> ${new Date(order.orderDate).toLocaleString()}</p>
-          <p><b>Total:</b> $${order.totalPrice}</p>
+          <p><b>${i18n.client}:</b> ${order.clientName}</p>
+          <p><b>${i18n.clientEmail}:</b> ${order.clientEmail}</p>
+          <p><b>${i18n.phone}:</b> ${order.clientPhone}</p>
+          <p><b>${i18n.date}:</b> ${new Date(order.orderDate).toLocaleString()}</p>
+          <p><b>${i18n.total}:</b> $${order.totalPrice}</p>
         </div>
         <details>
-          <summary>Books</summary>
+          <summary>${i18n.books}</summary>
           <ul>${booksHtml}</ul>
         </details>
-        <button class="accept-btn" data-id="${order.orderId}">Accept</button>
+        <button class="accept-btn" data-id="${order.orderId}">${i18n.accept}</button>
       `;
 
       container.appendChild(div);
@@ -73,7 +73,7 @@ async function acceptOrder(orderId, token) {
       headers: { "Authorization": "Bearer " + token }
     });
 
-    if (!assignResp.ok) throw new Error("Failed to assign order");
+    if (!assignResp.ok) throw new Error(i18n.assignFail);
 
     const statusResp = await fetch(`/orders/status/${orderId}`, {
       method: "PATCH",
@@ -84,7 +84,7 @@ async function acceptOrder(orderId, token) {
       body: JSON.stringify({ status: "IN_PROGRESS" })
     });
 
-    if (!statusResp.ok) throw new Error("Failed to update status");
+    if (!statusResp.ok) throw new Error(i18n.updateFail);
 
     document.querySelector(`[data-id="${orderId}"]`).closest(".employee-order-card").remove();
 
